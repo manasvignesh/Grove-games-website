@@ -12,7 +12,7 @@ let activeLenis: Lenis | null = null;
  */
 export function scrollPageTo(target: string | number | HTMLElement) {
   if (activeLenis) {
-    activeLenis.scrollTo(target, { duration: 1.25 });
+    activeLenis.scrollTo(target, { duration: 1.85 });
     return;
   }
 
@@ -29,9 +29,10 @@ export function scrollPageTo(target: string | number | HTMLElement) {
 }
 
 /**
- * Provides weighted inertial smooth scrolling via Lenis (`lerp: 0.075`) and
- * exposes smoothed scroll-velocity lag (`--scroll-lag`) for tactile weight
- * across gallery grids while staying native on touch and reduced-motion.
+ * Provides heavy, unhurried inertial smooth scrolling via Lenis (`lerp: 0.04`,
+ * `wheelMultiplier: 0.68`) and exposes smoothed scroll-velocity lag
+ * (`--scroll-lag`) for tactile weight across gallery grids while staying
+ * native on touch and reduced-motion.
  */
 export function SmoothScroll() {
   const pathname = usePathname();
@@ -43,8 +44,8 @@ export function SmoothScroll() {
     if (reduced) return;
 
     const lenis = new Lenis({
-      lerp: 0.075,
-      wheelMultiplier: 0.92,
+      lerp: 0.04,
+      wheelMultiplier: 0.68,
       smoothWheel: true,
       syncTouch: false,
       anchors: true,
@@ -55,8 +56,8 @@ export function SmoothScroll() {
     let rafId = 0;
 
     lenis.on("scroll", ({ velocity }) => {
-      const targetLag = Math.max(-10, Math.min(10, -velocity * 0.48));
-      smoothedLag += (targetLag - smoothedLag) * 0.35;
+      const targetLag = Math.max(-12, Math.min(12, -velocity * 0.72));
+      smoothedLag += (targetLag - smoothedLag) * 0.22;
       document.documentElement.style.setProperty(
         "--scroll-lag",
         `${smoothedLag.toFixed(2)}px`,
@@ -66,7 +67,7 @@ export function SmoothScroll() {
     const raf = (time: number) => {
       lenis.raf(time);
       if (Math.abs(lenis.velocity) < 0.03 && Math.abs(smoothedLag) > 0.02) {
-        smoothedLag *= 0.85;
+        smoothedLag *= 0.9;
         if (Math.abs(smoothedLag) <= 0.02) smoothedLag = 0;
         document.documentElement.style.setProperty(
           "--scroll-lag",
