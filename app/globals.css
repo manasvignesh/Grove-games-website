@@ -57,12 +57,25 @@ html {
   background-color: var(--color-forest-black);
   color: var(--color-ivory-white);
   font-family: var(--font-sans);
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scrollbar-width: thin;
   scrollbar-color: #29464d #041419;
+}
+
+/* Tactile desktop column inertia driven gently by Lenis scroll velocity */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .scroll-inertia-even {
+    transform: translate3d(0, var(--scroll-lag, 0px), 0);
+    will-change: transform;
+  }
+
+  .scroll-inertia-odd {
+    transform: translate3d(0, calc(var(--scroll-lag, 0px) * -0.75), 0);
+    will-change: transform;
+  }
 }
 
 body {

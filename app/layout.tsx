@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import ClickSpark from "@/components/ClickSpark";
 import { StudioSplash } from "@/components/splash/StudioSplash";
 import TargetCursor from "@/components/TargetCursor";
+import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { siteConfig } from "@/lib/site";
 import { colors } from "@/lib/tokens";
 import "./globals.css";
@@ -59,6 +60,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-dvh bg-[#061B22] text-ivory-white antialiased">
+        <SmoothScroll />
         <TargetCursor
           targetSelector="a, button, [role='tab'], .cursor-target"
           cursorColor="#F2ECE1"

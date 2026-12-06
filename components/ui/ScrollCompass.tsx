@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
+import { scrollPageTo } from "@/components/ui/SmoothScroll";
 
 interface Waypoint {
   id: string;
@@ -67,11 +68,10 @@ export function ScrollCompass() {
 
   const jumpTo = (id: string) => {
     if (id === "hero-heading") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollPageTo(0);
       return;
     }
-    const target = document.getElementById(id);
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollPageTo(`#${id}`);
   };
 
   return (
@@ -130,7 +130,7 @@ export function ScrollCompass() {
       {/* Quick Back-to-Top button once scrolled */}
       <button
         type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() => scrollPageTo(0)}
         aria-label="Scroll back to top"
         className={`flex h-6 w-6 items-center justify-center rounded-md border border-white/15 bg-[#0A2229] text-[#C6D0CD] transition-[opacity,border-color,color] duration-200 hover:border-[#FFB547] hover:text-[#FFB547] ${
           progress > 0.18

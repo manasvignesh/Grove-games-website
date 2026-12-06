@@ -49,9 +49,14 @@ export function HeroSceneClient() {
         return;
       }
 
-      const y = Math.min(Math.max(window.scrollY, 0), window.innerHeight * 1.1);
-      const offset = Math.round(y * 0.2 * 10) / 10;
-      el.style.transform = `translate3d(0, ${offset}px, 0) scale(1.03)`;
+      const vh = window.innerHeight || 900;
+      const y = Math.min(Math.max(window.scrollY, 0), vh * 1.15);
+      const progress = Math.min(1, y / vh);
+      const offset = Math.round(y * 0.25 * 10) / 10;
+      const zoom = 1.03 + progress * 0.06;
+      const dim = 1 - progress * 0.35;
+      el.style.transform = `translate3d(0, ${offset}px, 0) scale(${zoom.toFixed(3)})`;
+      el.style.opacity = dim.toFixed(3);
     };
 
     const onScroll = () => {
