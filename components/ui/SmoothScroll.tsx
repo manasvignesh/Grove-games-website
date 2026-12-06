@@ -14,7 +14,7 @@ const LUXURY_EASE = (t: number) => 1 - Math.pow(1 - t, 3.5);
  */
 export function scrollPageTo(target: string | number | HTMLElement) {
   if (activeLenis) {
-    activeLenis.scrollTo(target, { duration: 2.4, easing: LUXURY_EASE });
+    activeLenis.scrollTo(target, { duration: 2.15, easing: LUXURY_EASE });
     return;
   }
 
@@ -31,8 +31,8 @@ export function scrollPageTo(target: string | number | HTMLElement) {
 }
 
 /**
- * Provides deep, unhurried inertial smooth scrolling via Lenis (`lerp: 0.018`,
- * `wheelMultiplier: 0.32`) with soft-clamped wheel impulses and smoothed
+ * Provides deep, unhurried inertial smooth scrolling via Lenis (`lerp: 0.02`,
+ * `wheelMultiplier: 0.35`) with soft-clamped wheel impulses and smoothed
  * scroll-velocity lag (`--scroll-lag`) for tactile weight across grids.
  */
 export function SmoothScroll() {
@@ -45,19 +45,19 @@ export function SmoothScroll() {
     if (reduced) return;
 
     const lenis = new Lenis({
-      lerp: 0.018,
-      wheelMultiplier: 0.32,
+      lerp: 0.02,
+      wheelMultiplier: 0.35,
       smoothWheel: true,
       syncTouch: true,
-      syncTouchLerp: 0.025,
-      touchMultiplier: 0.6,
+      syncTouchLerp: 0.028,
+      touchMultiplier: 0.66,
       anchors: {
-        duration: 2.4,
+        duration: 2.15,
         easing: LUXURY_EASE,
       },
       virtualScroll: (data) => {
-        if (Math.abs(data.deltaY) > 45) {
-          data.deltaY = Math.sign(data.deltaY) * 45;
+        if (Math.abs(data.deltaY) > 50) {
+          data.deltaY = Math.sign(data.deltaY) * 50;
         }
         return true;
       },
